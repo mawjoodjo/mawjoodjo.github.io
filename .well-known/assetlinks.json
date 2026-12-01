@@ -3,6 +3,9 @@
   "target": {
     "namespace": "android_app",
     "package_name": "io.github.mawjoodjo.mawjood",
-    "sha256_cert_fingerprints": ["D7:09:6B:80:A4:A8:1F:72:5E:B7:3D:4D:82:FE:3B:05:6D:C0:22:01:FC:64:37:98:06:1E:A5:23:04:50:15:40"]
+    "sha256_cert_fingerprints": [
+      "E7:57:0B:62:F1:FB:D4:6E:C4:8E:AB:05:DC:CE:77:FC:B7:32:22:2B:C0:EE:19:7B:C7:03:2E:60:DD:EE:40:86",
+      "D7:09:6B:80:A4:A8:1F:72:5E:B7:3D:4D:82:FE:3B:05:6D:C0:22:01:FC:64:37:98:06:1E:A5:23:04:50:15:40"
+    ]
   }
 }]
