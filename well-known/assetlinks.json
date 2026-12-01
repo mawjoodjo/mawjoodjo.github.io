@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.mawjoodjo.mawjood",
+    "sha256_cert_fingerprints": ["E7:57:0B:62:F1:FB:D4:6E:C4:8E:AB:05:DC:CE:77:FC:B7:32:22:2B:C0:EE:19:7B:C7:03:2E:60:DD:EE:40:86"]
+  }
+}]
