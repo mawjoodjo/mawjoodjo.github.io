@@ -292,9 +292,15 @@ body.kb main{padding-bottom:30px}
 #v-detail .back,#v-chat .back{display:none}
 
 /* علامة موجود؟ على الصور */
-.wm{position:absolute;right:8px;bottom:8px;z-index:3;color:#F25C4C;font:800 13px Tajawal,sans-serif;background:rgba(0,0,0,.5);padding:3px 10px;border-radius:999px;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
-#v-detail .wm{font-size:17px;padding:5px 14px;right:12px;bottom:14px}
-.lbwm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);font:800 64px Tajawal,sans-serif;color:#F25C4C;opacity:.22;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.6);z-index:1}
+.wm{position:absolute;right:10px;bottom:10px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none;line-height:1}
+.wm b{font:800 17px Tajawal,sans-serif;color:#F25C4C;-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.wm i{font:900 11px Arial,sans-serif;font-style:normal;color:#000;background:#fff;padding:2px 7px;border-radius:3px;letter-spacing:.2px}
+#v-detail .wm{right:14px;bottom:14px}
+#v-detail .wm b{font-size:26px}
+#v-detail .wm i{font-size:14px;padding:2px 9px}
+.lbwm{position:absolute;right:14px;bottom:18px;z-index:1;display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;line-height:1}
+.lbwm b{font:800 28px Tajawal,sans-serif;color:#F25C4C;-webkit-text-stroke:4px #fff;paint-order:stroke fill}
+.lbwm i{font:900 14px Arial,sans-serif;font-style:normal;color:#000;background:#fff;padding:2px 9px;border-radius:3px}
 </style>
 </head>
 <body>
@@ -376,7 +382,7 @@ body.kb main{padding-bottom:30px}
 </section>
 <div class="foot"><a href="privacy.html">سياسة الخصوصية</a> · <a href="privacy.html#terms">شروط الاستخدام</a> · <a href="delete-account.html">حذف الحساب</a></div>
 </main>
-<div id="lb" class="lb" role="dialog" aria-label="عرض الصور"><button id="lbx" type="button" aria-label="إغلاق">✕</button><div class="lbg" id="lbg"></div><div class="lbwm">موجود؟</div></div>
+<div id="lb" class="lb" role="dialog" aria-label="عرض الصور"><button id="lbx" type="button" aria-label="إغلاق">✕</button><div class="lbg" id="lbg"></div><div class="lbwm"><b>موجود؟</b><i>Mawjood</i></div></div>
 <dialog id="camd"><form onsubmit="return false"><h3>البحث بالصورة</h3>
  <button type="button" id="camtake">📸 التقاط صورة</button>
  <button type="button" id="camlib" class="alt">🖼️ من مكتبة الصور</button>
@@ -462,7 +468,7 @@ function esc(t){var d=document.createElement("div");d.textContent=t;return d.inn
 function qa(t){return esc(t).replace(/"/g,"&quot;")}
 function dk(a){return String(a).split(/\s*[–-]\s*/)[0].trim()}
 var ICON={"موبايل وتابلت":"📱","لاب توب وكمبيوتر":"💻","ألعاب الفيديو":"🎮","أجهزة منزلية":"🔌","طعام وغذاء":"🍯","موبايلات":"📱","تابلت":"📲","أجهزة كمبيوتر ولاب توب":"💻","قطع كمبيوتر":"🧩","إكسسوارات كمبيوتر":"🖱️","شاشات كمبيوتر":"🖥️","بلايستيشن":"🎮","أجهزة ألعاب أخرى":"🕹️","حسابات ألعاب":"👤","أفران":"🔥","شفاطات مطابخ":"💨","شاشات":"📺","مكانس كهربائية":"🧹","مأكولات بيتية":"🍲","زيوت":"🫒","عسل":"🍯","إلكترونيات":"📱","سيارات":"🚗","بيوت":"🏠","أراضي":"🏞️","أجهزة كهربائية":"🔌","أثاث":"🛋️","مطاعم":"🍽️","ملابس":"👕","أدوات":"🔧","أخرى":"🛍️","حلويات":"🍰","دراجات":"🏍️","قطع سيارات":"⚙️","سيارات للإيجار":"🚙","أجهزة كمبيوتر":"💻","أجهزة بلايستيشن":"🎮","غسالات":"🧺","ثلاجات":"🧊","غاز":"🔥","جلايات":"🍴","كنب":"🛋️","غرف نوم":"🛏️","طاولات سفرة":"🪑"};
-function gal(i,L){var al=qa(i.n);return '<div class="ph"><div class="gal">'+L.map(function(s){return '<img src="'+qa(s)+'" alt="'+al+'" loading="lazy">'}).join("")+'</div><span class="wm">📍 موجود؟</span>'+(L.length>1?'<span class="cnt">📷 '+L.length+'</span>':"")+'</div>'}
+function gal(i,L){var al=qa(i.n);return '<div class="ph"><div class="gal">'+L.map(function(s){return '<img src="'+qa(s)+'" alt="'+al+'" loading="lazy">'}).join("")+'</div><span class="wm"><b>موجود؟</b><i>Mawjood</i></span>'+(L.length>1?'<span class="cnt">📷 '+L.length+'</span>':"")+'</div>'}
 function photo(i){var L=i.imgs||(i.img?[i.img]:[]);if(L.length)return gal(i,L);return '<div class="ph" aria-hidden="true">'+(ICON[i.sc]||ICON[i.c]||"📦")+'</div>'}
 var G='<rect y="74" width="120" height="6" fill="#8F7F5D"/>',col=function(x){return '<rect x="'+x+'" y="28" width="8" height="46"/><rect x="'+(x-2)+'" y="28" width="12" height="4"/><rect x="'+(x-2)+'" y="70" width="12" height="4"/>'};
 var LM={
@@ -797,7 +803,7 @@ $("img").addEventListener("change",function(e){Array.prototype.slice.call(e.targ
 function detail(id){var el=$("v-detail"),i=items.find(function(x){return String(x.id)===id});
  if(!i){el.innerHTML='<a class="back" href="#search">← رجوع</a><div class="empty"><b>هالمنتج مش موجود</b>يمكن انحذف.</div>';return}
  var L=i.imgs||[],al=qa(i.n);
- var g='<div class="ph big"'+(L.length?'':' aria-hidden="true"')+'>'+(L.length?'<div class="gal">'+L.map(function(s){return '<img src="'+qa(s)+'" alt="'+al+'" data-lb="1">'}).join("")+'</div><span class="wm">📍 موجود؟</span>'+(L.length>1?'<span class="cnt">📷 '+L.length+'</span>':""):(ICON[i.sc]||ICON[i.c]||"📦"))+'</div>';
+ var g='<div class="ph big"'+(L.length?'':' aria-hidden="true"')+'>'+(L.length?'<div class="gal">'+L.map(function(s){return '<img src="'+qa(s)+'" alt="'+al+'" data-lb="1">'}).join("")+'</div><span class="wm"><b>موجود؟</b><i>Mawjood</i></span>'+(L.length>1?'<span class="cnt">📷 '+L.length+'</span>':""):(ICON[i.sc]||ICON[i.c]||"📦"))+'</div>';
  var wa=i.wa||(String(i.id)[0]==="s"?"962790000000":""),msg=encodeURIComponent("مرحبا، بسأل عن: "+i.n+" (شفته على تطبيق موجود؟)");
  var oth=items.filter(function(x){return x.n===i.n&&x.id!==i.id}).sort(function(a,b){return a.p-b.p});
  el.innerHTML='<a class="back" href="#search">← رجوع</a>'+g+'<h2 class="dh">'+esc(i.n)+'</h2>'+dpBlock(i)+'<dl class="facts"><div><dt>القسم</dt><dd>'+esc(i.c)+(i.sc?" › "+esc(i.sc):"")+'</dd></div>'+(i.s?'<div><dt>المحل</dt><dd>'+esc(i.s)+'</dd></div>':"")+'<div><dt>المكان</dt><dd>'+esc(i.a)+'</dd></div>'+(specTxt(i)?'<div><dt>المواصفات</dt><dd>'+esc(specTxt(i))+'</dd></div>':"")+(i.t?'<div><dt>أُضيف</dt><dd>'+esc(new Date(i.t).toLocaleDateString("ar-JO"))+'</dd></div>':"")+'</dl>'+(i.ds?'<p class="ds">'+esc(i.ds)+'</p>':"")+typePanel(i)+'<div class="acts"><button class="pri" type="button" id="chb">'+chLabel(i)+'</button><button class="sec" type="button" id="fv">'+(isFav(i.id)?"♥ بالمفضلة":"♡ أضف للمفضلة")+'</button>'+(wa?'<a class="pri" href="https://wa.me/'+wa+'?text='+msg+'" target="_blank" rel="noopener">اسأل المحل على واتساب</a><a class="sec" href="tel:+'+wa+'">اتصل بالمحل</a>':"")+'<button class="sec" type="button" id="shr">شارك المنتج</button>'+(user&&i.o===user.id?'<button class="sec" type="button" id="edb">✏️ تعديل الإعلان</button><button class="sec" type="button" id="dlb">🗑️ حذف الإعلان</button>':'<button class="sec" type="button" id="rpt">🚩 بلّغ عن الإعلان</button>')+'</div>'+'<p class="note">🛡️ نصيحة أمان: عاين المنتج واستلمه قبل ما تدفع، ولا تحوّل مبالغ مقدماً لأي شخص.</p>'+(oth.length?'<div class="sub">نفس المنتج عند غيره</div>'+oth.map(function(o){return '<a class="oth" href="#p-'+encodeURIComponent(o.id)+'"><span>'+(o.s?esc(o.s)+"، ":"")+esc(dk(o.a))+'</span><b>'+o.p+' دينار</b></a>'}).join(""):"");
