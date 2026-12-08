@@ -10,12 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <script>try{var __s=localStorage.getItem("mawjood_theme");if(!__s)__s=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",__s)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>html,body{background:#fff}html[data-theme="dark"],html[data-theme="dark"] body{background:#000}</style>
 <title>موجود؟</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Lalezar&display=swap">
 <style>
 :root{--bg:#E9EEF4;--card:#fff;--ink:#0D1426;--mute:#566177;--line:#CBD5E3;--brand:#0D1426;--onbrand:#fff;--pin:#CE1126;--chip:#D9E1EC;--head:#E9EEF4;--sky1:#0A1330;--sky2:#22346B;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
@@ -219,7 +215,7 @@ dialog::backdrop{background:rgba(0,0,0,.55)}dialog form{box-shadow:none;padding:
 .dlgb{display:flex;gap:8px}.dlgb button{flex:1}
 </style>
 <style id="mock">
-:root{--acc:#F25C4C;--pin:#F25C4C;--grid:#fff}
+:root{--acc:#D93A25;--pin:#D93A25;--grid:#fff}
 :root[data-theme="dark"]{--acc:#FF6B5A;--pin:#FF6B5A}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-theme="dark"]){--acc:#FF6B5A;--pin:#FF6B5A}}
 h1.greet{font:800 25px/1.3 Tajawal,system-ui,sans-serif;margin:16px 0 12px}
@@ -294,6 +290,11 @@ body.kb main{padding-bottom:30px}
 #v-detail .big img{object-fit:cover}
 .imgb img{width:72px;height:72px;border-radius:12px}
 #v-detail .back,#v-chat .back{display:none}
+
+/* علامة موجود؟ على الصور */
+.ph:has(img)::before{content:"📍 موجود؟";position:absolute;inset-inline-start:8px;bottom:8px;z-index:3;color:#F25C4C;font:800 13px Tajawal,sans-serif;background:rgba(0,0,0,.45);padding:3px 9px;border-radius:999px;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+.ph.big:has(img)::before{font-size:17px;padding:5px 13px;inset-inline-start:12px;bottom:14px}
+.lb::after{content:"موجود؟";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-18deg);font:800 64px Tajawal,sans-serif;color:#F25C4C;opacity:.22;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.6);z-index:1}
 </style>
 </head>
 <body>
@@ -398,13 +399,19 @@ body.kb main{padding-bottom:30px}
 var SB_URL="https://oihnwqljkwdpdutgbgjw.supabase.co",SB_KEY="sb_publishable_jIPxs8Incq-AT5rWXpKPlw_pPA2Ik24",sb=null,user=null;
 try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}
 var GOV=["إربد","عجلون","جرش","المفرق","الزرقاء","عمّان","السلط","مأدبا","الكرك","الطفيلة","معان","العقبة"];
-var TREE=[{n:"إلكترونيات",s:["أجهزة موبايل","أجهزة كمبيوتر","أجهزة بلايستيشن"]},{n:"سيارات",s:["سيارات للبيع","سيارات للإيجار","قطع سيارات","دراجات"]},{n:"بيوت",s:["بيوت للبيع","بيوت للإيجار"]},{n:"أراضي",s:[]},{n:"أجهزة كهربائية",s:["غسالات","ثلاجات","غاز","جلايات","أخرى"]},{n:"أثاث",s:["كنب","غرف نوم","طاولات سفرة"]},{n:"مطاعم",s:["وجبات ومأكولات","حلويات"]},{n:"ملابس",s:[]},{n:"أدوات",s:[]},{n:"أخرى",s:[]}];
+var TREE=[{n:"موبايل وتابلت",s:["موبايلات","تابلت"]},{n:"لاب توب وكمبيوتر",s:["أجهزة كمبيوتر ولاب توب","قطع كمبيوتر","إكسسوارات كمبيوتر","شاشات كمبيوتر"]},{n:"ألعاب الفيديو",s:["بلايستيشن","أجهزة ألعاب أخرى","حسابات ألعاب"]},{n:"سيارات",s:["سيارات للبيع","سيارات للإيجار","قطع سيارات","دراجات"]},{n:"بيوت",s:["بيوت للبيع","بيوت للإيجار"]},{n:"أراضي",s:[]},{n:"أجهزة منزلية",s:["ثلاجات","أفران","غسالات","شفاطات مطابخ","شاشات","مكانس كهربائية","أخرى"]},{n:"أثاث",s:["كنب","غرف نوم","طاولات سفرة"]},{n:"طعام وغذاء",s:["حلويات","مأكولات بيتية","زيوت","عسل"]},{n:"ملابس",s:[]},{n:"أدوات",s:[]},{n:"أخرى",s:[]}];
 var CATS=["الكل"].concat(TREE.map(function(c){return c.n})),SUBS={};TREE.forEach(function(c){SUBS[c.n]=c.s});
 var LEGACY={"قطع سيارات":["سيارات","قطع سيارات"],"إيجار سيارات":["سيارات","سيارات للإيجار"],"عقارات":["بيوت","بيوت للبيع"],"إيجار بيوت":["بيوت","بيوت للإيجار"],"منزل":["أجهزة كهربائية","أخرى"]};
 function normCat(o){if(!o.lt)o.lt="sale";if(!o.ex)o.ex={};var L=LEGACY[o.c];if(L&&!o.sc){o.c=L[0];o.sc=L[1]}
  if(o.c==="سيارات"&&!o.sc)o.sc="سيارات للبيع";
  if(o.c==="إلكترونيات"&&!o.sc)o.sc=/كمبيوتر|لابتوب/.test(o.n)?"أجهزة كمبيوتر":/بلاي/.test(o.n)?"أجهزة بلايستيشن":"أجهزة موبايل";
- if(o.c==="أجهزة كهربائية"&&o.sc==="أخرى"&&/ثلاجة/.test(o.n))o.sc="ثلاجات";return o}
+ if(o.c==="أجهزة كهربائية"&&o.sc==="أخرى"&&/ثلاجة/.test(o.n))o.sc="ثلاجات";
+ var c=o.c,t=o.sc;
+ if(c==="إلكترونيات"){if(t==="أجهزة كمبيوتر"){o.c="لاب توب وكمبيوتر";o.sc="أجهزة كمبيوتر ولاب توب"}else if(t==="أجهزة بلايستيشن"){o.c="ألعاب الفيديو";o.sc="بلايستيشن"}else{o.c="موبايل وتابلت";o.sc="موبايلات"}}
+ else if(c==="ألعاب"){if(t==="بلايستيشن"){o.c="ألعاب الفيديو";o.sc="بلايستيشن"}else if(t==="كمبيوتر ألعاب"){o.c="لاب توب وكمبيوتر";o.sc="أجهزة كمبيوتر ولاب توب"}else{o.c="ألعاب الفيديو";o.sc="أجهزة ألعاب أخرى"}}
+ else if(c==="أجهزة كهربائية"){o.c="أجهزة منزلية";o.sc=(t==="غسالات"||t==="ثلاجات")?t:t==="غاز"?"أفران":"أخرى"}
+ else if(c==="مطاعم"){o.c="طعام وغذاء";o.sc=t==="حلويات"?"حلويات":"مأكولات بيتية"}
+ return o}
 var SEED=[
 {n:"مياه معدنية – كرتونة 12 قارورة",p:0,lt:"wholesale",c:"أخرى",s:"مستودع الأمين",a:"عمّان – ماركا",ex:{qty:200,minq:20},ds:"بيع جملة. السعر حسب الكمية، اطلب عرض سعر."},
 {n:"هيونداي إلنترا 2016 – مزاد",p:8000,lt:"auction",c:"سيارات",sc:"سيارات للبيع",s:"معرض الفجر",a:"إربد – طريق الحصن",sp:{year:2016,km:142000},ex:{ends_at:Date.now()+2.5*864e5,min_increment:100,cur:8700,n:7}},
@@ -454,7 +461,7 @@ var $=function(id){return document.getElementById(id)};
 function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
 function qa(t){return esc(t).replace(/"/g,"&quot;")}
 function dk(a){return String(a).split(/\s*[–-]\s*/)[0].trim()}
-var ICON={"إلكترونيات":"📱","سيارات":"🚗","بيوت":"🏠","أراضي":"🏞️","أجهزة كهربائية":"🔌","أثاث":"🛋️","مطاعم":"🍽️","ملابس":"👕","أدوات":"🔧","أخرى":"🛍️","حلويات":"🍰","دراجات":"🏍️","قطع سيارات":"⚙️","سيارات للإيجار":"🚙","أجهزة كمبيوتر":"💻","أجهزة بلايستيشن":"🎮","غسالات":"🧺","ثلاجات":"🧊","غاز":"🔥","جلايات":"🍴","كنب":"🛋️","غرف نوم":"🛏️","طاولات سفرة":"🪑"};
+var ICON={"موبايل وتابلت":"📱","لاب توب وكمبيوتر":"💻","ألعاب الفيديو":"🎮","أجهزة منزلية":"🔌","طعام وغذاء":"🍯","موبايلات":"📱","تابلت":"📲","أجهزة كمبيوتر ولاب توب":"💻","قطع كمبيوتر":"🧩","إكسسوارات كمبيوتر":"🖱️","شاشات كمبيوتر":"🖥️","بلايستيشن":"🎮","أجهزة ألعاب أخرى":"🕹️","حسابات ألعاب":"👤","أفران":"🔥","شفاطات مطابخ":"💨","شاشات":"📺","مكانس كهربائية":"🧹","مأكولات بيتية":"🍲","زيوت":"🫒","عسل":"🍯","إلكترونيات":"📱","سيارات":"🚗","بيوت":"🏠","أراضي":"🏞️","أجهزة كهربائية":"🔌","أثاث":"🛋️","مطاعم":"🍽️","ملابس":"👕","أدوات":"🔧","أخرى":"🛍️","حلويات":"🍰","دراجات":"🏍️","قطع سيارات":"⚙️","سيارات للإيجار":"🚙","أجهزة كمبيوتر":"💻","أجهزة بلايستيشن":"🎮","غسالات":"🧺","ثلاجات":"🧊","غاز":"🔥","جلايات":"🍴","كنب":"🛋️","غرف نوم":"🛏️","طاولات سفرة":"🪑"};
 function gal(i,L){var al=qa(i.n);return '<div class="ph"><div class="gal">'+L.map(function(s){return '<img src="'+qa(s)+'" alt="'+al+'" loading="lazy">'}).join("")+'</div>'+(L.length>1?'<span class="cnt">📷 '+L.length+'</span>':"")+'</div>'}
 function photo(i){var L=i.imgs||(i.img?[i.img]:[]);if(L.length)return gal(i,L);return '<div class="ph" aria-hidden="true">'+(ICON[i.sc]||ICON[i.c]||"📦")+'</div>'}
 var G='<rect y="74" width="120" height="6" fill="#8F7F5D"/>',col=function(x){return '<rect x="'+x+'" y="28" width="8" height="46"/><rect x="'+(x-2)+'" y="28" width="12" height="4"/><rect x="'+(x-2)+'" y="70" width="12" height="4"/>'};
